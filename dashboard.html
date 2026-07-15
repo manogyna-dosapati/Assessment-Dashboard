@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manogyna Portal - Dashboard</title>
+  <meta name="description" content="Manogyna employee dashboard featuring task management, developer news, and portal settings.">
+  <link rel="stylesheet" href="css/dashboard.css">
+  
+  <!-- pre-load dark theme if selected -->
+  <script>
+    if (localStorage.getItem('themePreference') === 'dark') {
+      document.documentElement.classList.add('dark-theme');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- mobile menu overlay -->
+  <div id="sidebar_overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <div class="dashboard-wrapper">
+    
+    <!-- sidebar drawer -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-icon">M</div>
+        <span class="brand-name">Manogyna Portal</span>
+      </div>
+
+      <nav class="sidebar-menu-wrapper" aria-label="Sidebar Menu">
+        <ul class="sidebar-menu">
+          <li class="menu-item active" data-tab="tasks">
+            <a href="#tasks">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+              <span>Task Manager</span>
+            </a>
+          </li>
+          <li class="menu-item" data-tab="news">
+            <a href="#news">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-4H6V10h12v2zm0-4H6V6h12v2z"/>
+              </svg>
+              <span>Tech News</span>
+            </a>
+          </li>
+          <li class="menu-item" data-tab="settings">
+            <a href="#settings">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+              </svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebar_logout_btn" class="sidebar-logout-btn" aria-label="Log Out">
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- content area -->
+    <main class="main-content">
+      
+      <!-- top header -->
+      <header class="main-header">
+        <div class="header-left">
+          <button id="menu_toggle_btn" class="menu-toggle-btn" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle Navigation Menu">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </svg>
+          </button>
+          
+          <div class="live-clock-container" aria-label="Current Time">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+            </svg>
+            <span id="live_clock">Loading date & time...</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="user-profile">
+            <div id="user_avatar" class="user-avatar" aria-hidden="true">DU</div>
+            <span id="user_name" class="user-name">Demo User</span>
+          </div>
+          
+          <button id="header_logout_btn" class="header-logout-btn" aria-label="Log Out">
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- tasks tab view -->
+      <section id="tasks-tab" class="tab-content active">
+        <div class="dashboard-content">
+          <header class="section-header">
+            <h2>Personal Task Manager</h2>
+            <p>Manage your daily agenda, toggle completion, or log new tasks.</p>
+          </header>
+
+          <div class="tasks-panel">
+            <form id="add_task_form" class="add-task-form">
+              <input 
+                type="text" 
+                id="task_input" 
+                placeholder="Type task description... (e.g. Prepare review presentation)" 
+                required
+              >
+              <button type="submit" class="btn-add-submit">Add Task</button>
+            </form>
+
+            <div class="tasks-filter-bar">
+              <div class="filter-buttons">
+                <button type="button" class="btn-filter active" data-filter="all">All</button>
+                <button type="button" class="btn-filter" data-filter="pending">Pending</button>
+                <button type="button" class="btn-filter" data-filter="completed">Completed</button>
+              </div>
+              <button type="button" id="clear_completed_btn" class="btn-clear-completed">Clear Completed</button>
+            </div>
+
+            <div id="task_list" class="task-list-container">
+              <!-- tasks dynamically loaded -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- news tab view -->
+      <section id="news-tab" class="tab-content">
+        <div class="dashboard-content">
+          <header class="section-header">
+            <h2>Tech & Developer News</h2>
+            <p>Stay updated with the latest articles fetched from the Dev.to community.</p>
+          </header>
+
+          <div id="news_loading" class="news-loading-state">
+            <div class="spinner"></div>
+            <span>Fetching articles...</span>
+          </div>
+
+          <div id="news_error" class="news-error-state" style="display: none;">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+            <span>Failed to load news articles. Please check your network connection.</span>
+          </div>
+
+          <div id="news_grid" class="news-grid">
+            <!-- news cards dynamically loaded -->
+          </div>
+        </div>
+      </section>
+
+      <!-- settings tab view -->
+      <section id="settings-tab" class="tab-content">
+        <div class="dashboard-content">
+          <header class="section-header">
+            <h2>Portal Settings</h2>
+            <p>Configure interface preferences and manage storage data.</p>
+          </header>
+
+          <div class="settings-card">
+            <div class="settings-group">
+              <div class="settings-info">
+                <h3>Interface Theme</h3>
+                <p>Toggle between Dark mode and Light mode visual settings.</p>
+              </div>
+              <div class="theme-toggle-wrapper">
+                <input type="checkbox" id="theme_toggler" class="theme-checkbox">
+                <label for="theme_toggler" class="theme-label" aria-label="Toggle dark mode theme">
+                  <span class="theme-ball"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-info">
+                <h3>Revoke Session Data</h3>
+                <p>Scrub all registered user credentials, tasks, and settings stored in LocalStorage. This action will log you out immediately.</p>
+              </div>
+              <button type="button" id="btn_reset_database" class="btn-danger">Revoke & Reset Portal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
